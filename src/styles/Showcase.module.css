@@ -1,0 +1,225 @@
+.page {
+  min-height: 100vh;
+  min-width: 100svw;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  padding: 24px;
+  background: #39415a;
+  font-family: Manrope, Arial, sans-serif;
+}
+
+/* içerik alanı + sol navigation */
+.layout {
+  width: min(1200px, 100%);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.navTitle {
+  color: #fff;
+  font-weight: 700;
+  margin: 0 0 10px;
+  font-size: clamp(14px, 2.2vw, 16px);
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.navLink {
+  display: block;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e9ecf5;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.navLink:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.card {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.heading {
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  color: #0f1222;
+}
+
+.text {
+  margin: 12px 0 24px;
+  color: #555;
+  font-size: clamp(14px, 2.5vw, 18px);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid #e6e6e6;
+  background: #111;
+  color: #fff;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  background: #000;
+}
+
+.metric {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 14px;
+  background: #f6f7fb;
+  border: 1px solid #ececf3;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #1c2136;
+}
+
+/* --- Sidebar için statik grup/kırılım stilleri --- */
+.navGroup {
+  margin-bottom: 14px;
+}
+
+.navItemBlock {
+  display: grid;
+  gap: 6px;
+}
+
+.subnav {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 10px 12px;
+  /* küçük indent */
+}
+
+.subLink {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #e9ecf5;
+  font-size: 12px;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.subLink:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* aktif link vurguları */
+.active {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.activeSub {
+  outline: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Info kartı için daha kırık arka plan + ortalı tipografi */
+.infoCard {
+  background: #f7f8fb;           /* kırık beyaz */
+  border: 1px solid #e9ebf3;     /* yumuşak kenar */
+  border-radius: 16px;
+  padding: 28px;
+  width: min(880px, 92vw);
+  margin: 0 auto;
+  color: #1f2433;                /* koyu ama sert değil */
+}
+
+.infoHeading {
+  text-align: center;
+  font-size: clamp(24px, 4.5vw, 34px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.infoSubtle {
+  color: #54607a;                /* metinler için daha okunaklı gri */
+  font-size: clamp(14px, 2.4vw, 16px);
+  line-height: 1.65;
+  text-align: center;
+  margin: 8px 0 20px;
+}
+
+/* code blokları için hafif zemin ve iyi kontrast */
+.infoCard pre {
+  background: #ffffff;
+  border: 1px solid #e5e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  overflow: auto;
+}
+
+.infoCard code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: #222a3a;
+}
+
+/* listeler ortalı ama dar sütunlu kalsın */
+.infoList {
+  max-width: 720px;
+  margin: 0 auto 10px;
+  text-align: left;              /* maddeler soldan hizalı kalsın */
+  color: #3a4358;
+  line-height: 1.6;
+}
+
+.infoDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e3e7f2, transparent);
+  margin: 18px 0;
+}
